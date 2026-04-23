@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FontCraft — 155+ Fancy Fonts & Text Styles</title>
+<meta name="description" content="Transform plain text into 155+ stylish Unicode fonts. Copy-ready for Discord, X, Instagram bios and more." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%23C026D3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M20 22h24v6H34v18h-6V28H20z' fill='white'/%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #14131c;
+  --fg: #f1f2f7;
+  --card: #1d1c28;
+  --card2: #1a1923;
+  --muted: #2a2937;
+  --muted-fg: #a1a3b8;
+  --border: #2f2e3e;
+  --primary: #7c3aed;
+  --primary-glow: #c026d3;
+  --accent: #c026d3;
+  --success: #22c55e;
+  --gradient: linear-gradient(135deg, #7c3aed, #c026d3);
+  --gradient-card: linear-gradient(145deg, #1f1e2a, #1a1923);
+  --hero-bg:
+    radial-gradient(ellipse at top, rgba(124,58,237,.25), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(192,38,211,.18), transparent 55%);
+  --shadow-card: 0 8px 30px -12px rgba(8,6,20,.6);
+  --shadow-elegant: 0 20px 50px -20px rgba(124,58,237,.45);
+}
+html.light {
+  --bg: #f7f7fb;
+  --fg: #1a1923;
+  --card: #ffffff;
+  --card2: #f3f3f8;
+  --muted: #ececf3;
+  --muted-fg: #5a5b6e;
+  --border: #e1e1ea;
+  --gradient-card: linear-gradient(145deg, #ffffff, #f5f5fa);
+  --shadow-card: 0 8px 30px -12px rgba(60,60,90,.18);
+  --hero-bg:
+    radial-gradient(ellipse at top, rgba(124,58,237,.18), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(192,38,211,.12), transparent 55%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
+  min-height: 100vh;
+}
+::selection { background: rgba(124,58,237,.35); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 10px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,58,237,.6); }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.gradient-text {
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.glass {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+header.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: .5rem; font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.25rem; }
+.logo-mark {
+  width: 32px; height: 32px; border-radius: 10px; background: var(--gradient);
+  display: grid; place-items: center; color: white; font-weight: 800;
+  box-shadow: 0 0 30px -8px rgba(124,58,237,.6);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: inherit; font-weight: 500; font-size: .875rem;
+  padding: .5rem .95rem; border-radius: 10px;
+  border: 1px solid var(--border); background: transparent; color: var(--fg);
+  cursor: pointer; transition: all .2s ease;
+}
+.btn:hover { border-color: rgba(124,58,237,.5); transform: translateY(-1px); }
+.btn-primary { background: var(--gradient); color: white; border: none; box-shadow: var(--shadow-elegant); }
+.btn-primary:hover { opacity: .92; }
+.btn-icon { padding: .5rem; width: 36px; height: 36px; justify-content: center; }
+.hero { background: var(--hero-bg); padding: 3rem 0 1.5rem; text-align: center; }
+.badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .35rem .75rem; border-radius: 999px;
+  border: 1px solid var(--border); background: color-mix(in srgb, var(--muted) 60%, transparent);
+  font-size: .75rem; color: var(--muted-fg); margin-bottom: 1.25rem;
+}
+h1.hero-title {
+  font-family: 'Space Grotesk'; font-weight: 700;
+  font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.05;
+  margin: 0 0 1rem; letter-spacing: -.02em;
+}
+.hero p { color: var(--muted-fg); max-width: 36rem; margin: 0 auto; font-size: 1.05rem; padding: 0 1rem; }
+.hero-features { margin-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; font-size: .85rem; color: var(--muted-fg); }
+.dot { color: var(--primary); }
+.editor-grid { display: grid; gap: 1.25rem; padding: 1.5rem 0 4rem; }
+@media (min-width: 1024px) { .editor-grid { grid-template-columns: 1fr 320px; } aside.sidebar { position: sticky; top: 80px; align-self: start; } }
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.1rem;
+  box-shadow: var(--shadow-card);
+}
+.label { font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-fg); }
+textarea, input[type=text] {
+  width: 100%; margin-top: .5rem;
+  background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: .75rem 1rem; font: inherit; font-size: 1rem;
+  outline: none; resize: vertical;
+  transition: border-color .2s, box-shadow .2s;
+}
+textarea { min-height: 90px; }
+textarea:focus, input[type=text]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124,58,237,.18); }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.search-wrap { position: relative; flex: 1; min-width: 180px; }
+.search-wrap input { padding-left: 2.25rem; margin-top: 0; }
+.search-wrap svg { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); color: var(--muted-fg); }
+.tabs {
+  display: flex; flex-wrap: wrap; gap: .25rem;
+  padding: .25rem; border-radius: 14px;
+  background: color-mix(in srgb, var(--muted) 60%, transparent);
+  margin: 1rem 0;
+}
+.tab {
+  font: inherit; font-size: .8rem; font-weight: 500;
+  padding: .45rem .85rem; border-radius: 10px;
+  border: 0; background: transparent; color: var(--muted-fg); cursor: pointer;
+  transition: all .2s;
+}
+.tab.active { background: var(--gradient); color: white; }
+.tab:hover:not(.active) { color: var(--fg); }
+.previews { display: grid; gap: .65rem; }
+@media (min-width: 640px) { .previews { grid-template-columns: 1fr 1fr; } }
+.preview {
+  background: var(--gradient-card);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 14px; padding: .9rem 1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform .25s, border-color .25s;
+  animation: fadeIn .35s ease both;
+  overflow: hidden; min-width: 0;
+}
+.preview:hover { border-color: rgba(124,58,237,.45); transform: translateY(-2px); }
+.preview-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .35rem; }
+.preview-name { font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); }
+.preview-cat { font-size: .62rem; padding: .15rem .45rem; border-radius: 6px; background: var(--muted); color: var(--muted-fg); white-space: nowrap; }
+.preview-out {
+  width: 100%; text-align: left; background: none; border: 0; color: var(--fg);
+  font: inherit; font-size: 1.1rem; line-height: 1.45; cursor: pointer; padding: 0;
+  word-break: break-all; overflow-wrap: anywhere; overflow: hidden;
+}
+.preview-out:hover { color: var(--primary); }
+.icon-btn {
+  background: none; border: 0; cursor: pointer; padding: .35rem;
+  border-radius: 8px; color: var(--muted-fg); display: inline-flex;
+  transition: all .2s;
+}
+.icon-btn:hover { background: var(--muted); color: var(--fg); }
+.icon-btn.fav-on { color: var(--accent); }
+.empty { text-align: center; padding: 2rem .5rem; color: var(--muted-fg); font-size: .85rem; }
+.sidebar h3 { font-family: 'Space Grotesk'; font-size: .9rem; margin: 0; display: flex; align-items: center; gap: .4rem; }
+.side-card { display: flex; flex-direction: column; gap: .5rem; max-height: 280px; overflow: auto; padding-right: .25rem; }
+.side-item { background: color-mix(in srgb, var(--bg) 40%, transparent); border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-radius: 10px; padding: .55rem .65rem; cursor: pointer; transition: border-color .2s; text-align: left; color: var(--fg); font: inherit; overflow: hidden; }
+.side-item:hover { border-color: rgba(124,58,237,.45); }
+.side-item .nm { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); display: block; margin-bottom: .15rem; }
+.side-item .ot { font-size: .9rem; word-break: break-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: .65rem; }
+footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
+footer .container { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; color: var(--muted-fg); font-size: .85rem; }
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--card); color: var(--fg); padding: .75rem 1.25rem; border-radius: 12px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-elegant);
+  font-size: .9rem; opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s; z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.icn { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<div class="glass">
+  <div class="container">
+    <header class="nav">
+      <a class="logo" href="#" style="text-decoration:none;color:inherit">
+        <span class="logo-mark">F</span>
+        <span>Font<span class="gradient-text">Craft</span></span>
+      </a>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icn" id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+       
+      </div>
+    </header>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">✨ <span id="style-count">155</span> Unicode font styles, copy-ready</div>
+    <h1 class="hero-title">Style your text.<br/><span class="gradient-text">Stand out anywhere.</span></h1>
+    <p>Transform plain words into beautiful Unicode fonts for Discord, X, Instagram bios, and more.</p>
+    <div class="hero-features">
+      <span><span class="dot">●</span> Real-time</span>
+      <span><span class="dot">●</span> One-click copy</span>
+      <span><span class="dot">●</span> Discord-ready</span>
+      <span><span class="dot">●</span> 11 categories</span>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="editor">
+  <div class="editor-grid">
+    <div>
+      <div class="card">
+        <label class="label" for="text-input">Type your text</label>
+        <textarea id="text-input" placeholder="Type or paste anything...">Hello FontCraft</textarea>
+        <div class="row">
+          <div class="search-wrap">
+            <svg class="icn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="filter" type="text" placeholder="Search styles..." />
+          </div>
+          <button class="btn" id="clear-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div class="previews" id="previews"></div>
+    </div>
+ <aside class="sidebar">
+      <div class="card" style="margin-bottom:1rem">
+        <div class="head-row">
+          <h3>♡ People's Favorites <span style="color:var(--muted-fg);font-weight:400;font-size:.75rem;margin-left:.25rem" id="fav-count">0</span></h3>
+        </div>
+        <div id="favorites" class="side-card"></div>
+      </div>
+      <div class="card">
+        <div class="head-row">
+          <h3>Mostly Used</h3>
+          <button class="btn" id="clear-history" style="padding:.25rem .55rem;font-size:.7rem">Clear</button>
+        </div>
+        <div id="history" class="side-card"></div>
+      </div>
+    </aside>
+   
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo"><span class="logo-mark" style="width:24px;height:24px;font-size:.8rem;border-radius:7px">F</span> Font<span class="gradient-text">Craft</span></div>
+    <span>© 2026 FontCraft. Made for creators. By RRUNGTA</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ALPHA_LOWER = "abcdefghijklmnopqrstuvwxyz";
+const ALPHA_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const DIGITS = "0123456789";
+
+function buildMap(source, mapped) {
+  const map = {};
+  const mappedChars = Array.from(mapped);
+  for (let i = 0; i < source.length; i++) {
+    if (mappedChars[i]) map[source[i]] = mappedChars[i];
+  }
+  return map;
+}
+function applyMap(text, map) {
+  return Array.from(text).map((ch) => map[ch] ?? ch).join("");
+}
+
+const boldSerif = {
+  ...buildMap(ALPHA_LOWER, "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳"),
+  ...buildMap(ALPHA_UPPER, "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙"),
+  ...buildMap(DIGITS, "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"),
+};
+const italicSerif = {
+  ...buildMap(ALPHA_LOWER, "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧"),
+  ...buildMap(ALPHA_UPPER, "𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍"),
+};
+const boldItalic = {
+  ...buildMap(ALPHA_LOWER, "𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛"),
+  ...buildMap(ALPHA_UPPER, "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁"),
+};
+const sansBold = {
+  ...buildMap(ALPHA_LOWER, "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇"),
+  ...buildMap(ALPHA_UPPER, "𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭"),
+  ...buildMap(DIGITS, "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵"),
+};
+const sansItalic = {
+  ...buildMap(ALPHA_LOWER, "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻"),
+  ...buildMap(ALPHA_UPPER, "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡"),
+};
+const script = {
+  ...buildMap(ALPHA_LOWER, "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃"),
+  ...buildMap(ALPHA_UPPER, "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩"),
+};
+const cursive = {
+  ...buildMap(ALPHA_LOWER, "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏"),
+  ...buildMap(ALPHA_UPPER, "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵"),
+};
+const fraktur = {
+  ...buildMap(ALPHA_LOWER, "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷"),
+  ...buildMap(ALPHA_UPPER, "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ"),
+};
+const frakturBold = {
+  ...buildMap(ALPHA_LOWER, "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟"),
+  ...buildMap(ALPHA_UPPER, "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅"),
+};
+const doubleStruck = {
+  ...buildMap(ALPHA_LOWER, "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫"),
+  ...buildMap(ALPHA_UPPER, "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"),
+  ...buildMap(DIGITS, "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡"),
+};
+const monospace = {
+  ...buildMap(ALPHA_LOWER, "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣"),
+  ...buildMap(ALPHA_UPPER, "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉"),
+  ...buildMap(DIGITS, "𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿"),
+};
+const smallCaps = { ...buildMap(ALPHA_LOWER, "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ") };
+const tinyCaps = {
+  ...buildMap(ALPHA_LOWER, "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"),
+  ...buildMap(ALPHA_UPPER, "ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᵠᴿˢᵀᵁⱽᵂˣʸᶻ"),
+};
+const superscript = {
+  ...buildMap(ALPHA_LOWER, "ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᑫʳˢᵗᵘᵛʷˣʸᶻ"),
+  ...buildMap(DIGITS, "⁰¹²³⁴⁵⁶⁷⁸⁹"),
+};
+const subscript = {
+  ...buildMap("aehijklmnoprstuvx", "ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"),
+  ...buildMap(DIGITS, "₀₁₂₃₄₅₆₇₈₉"),
+};
+const bubble = {
+  ...buildMap(ALPHA_LOWER, "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ"),
+  ...buildMap(ALPHA_UPPER, "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ"),
+  ...buildMap(DIGITS, "⓪①②③④⑤⑥⑦⑧⑨"),
+};
+const inverted = { ...buildMap(ALPHA_LOWER, "ɐqɔpǝɟɓɥᴉɾʞlɯuodbɹsʇnʌʍxʎz") };
+const squared = {
+  ...buildMap(ALPHA_UPPER, "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉"),
+  ...buildMap(ALPHA_LOWER, "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉"),
+};
+const negSquared = {
+  ...buildMap(ALPHA_UPPER, "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉"),
+  ...buildMap(ALPHA_LOWER, "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉"),
+};
+const parenthesized = {
+  ...buildMap(ALPHA_LOWER, "⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵"),
+  ...buildMap(ALPHA_UPPER, "⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵"),
+};
+const fullwidth = {
+  ...buildMap(ALPHA_LOWER, "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ"),
+  ...buildMap(ALPHA_UPPER, "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ"),
+  ...buildMap(DIGITS, "０１２３４５６７８９"),
+};
+const greek = {
+  ...buildMap(ALPHA_LOWER, "αβ¢δεƒﻭɦเκℓɱησρϙяรƭυνωχγz"),
+  ...buildMap(ALPHA_UPPER, "ΛβᄃD乇FGΉIJҜLΜИΘPQЯƧƬUVWXYZ"),
+};
+const cyrillic = {
+  ...buildMap(ALPHA_LOWER, "аввгеfgнijкlмпорqгsтиvшхуz"),
+  ...buildMap(ALPHA_UPPER, "АВСDЕFGНIJКLМПОРQЯSТЦVШХУZ"),
+};
+const runic = {
+  ...buildMap(ALPHA_LOWER, "ᚨᛒᚲᛞᛖᚠᚷᚺᛁᛃᚲᛚᛗᚾᛟᛈᛩᚱᛋᛏᚢᚡᚹᛪᛦᛎ"),
+  ...buildMap(ALPHA_UPPER, "ᚨᛒᚲᛞᛖᚠᚷᚺᛁᛃᚲᛚᛗᚾᛟᛈᛩᚱᛋᛏᚢᚡᚹᛪᛦᛎ"),
+};
+const currency = {
+  ...buildMap(ALPHA_LOWER, "₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ$₮Ʉ₶₩ӾɎⱫ"),
+  ...buildMap(ALPHA_UPPER, "₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ$₮Ʉ₶₩ӾɎⱫ"),
+};
+const asianStyle = {
+  ...buildMap(ALPHA_LOWER, "卂乃匚刀乇下厶卄工丁长乚从𠘨口尸㔿尺丂丅凵リ山乂丫乙"),
+  ...buildMap(ALPHA_UPPER, "卂乃匚刀乇下厶卄工丁长乚从𠘨口尸㔿尺丂丅凵リ山乂丫乙"),
+};
+
+function wide(text) {
+  const map = {};
+  for (let i = 0; i < ALPHA_UPPER.length; i++) map[ALPHA_UPPER[i]] = String.fromCharCode(65313 + i);
+  for (let i = 0; i < ALPHA_LOWER.length; i++) map[ALPHA_LOWER[i]] = String.fromCharCode(65345 + i);
+  for (let i = 0; i < DIGITS.length; i++) map[DIGITS[i]] = String.fromCharCode(65296 + i);
+  map[" "] = "　";
+  return applyMap(text, map);
+}
+const spaced = (t) => Array.from(t).join(" ");
+const wrap = (l, r) => (t) => `${l}${t}${r}`;
+const between = (sep) => (t) => t.split(" ").join(` ${sep} `);
+const surround = (sep) => (t) => `${sep} ${t} ${sep}`;
+const repeat = (t, decor, n = 3) => decor.repeat(n) + " " + t + " " + decor.repeat(n);
+const arrowAbove = (t) => Array.from(t).map((c) => c + "\u20D7").join("");
+const slashThrough = (t) => Array.from(t).map((c) => c + "\u0337").join("");
+const tildeAbove = (t) => Array.from(t).map((c) => c + "\u0303").join("");
+const xAbove = (t) => Array.from(t).map((c) => c + "\u033D").join("");
+const ringAbove = (t) => Array.from(t).map((c) => c + "\u030A").join("");
+const doubleUnderline = (t) => Array.from(t).map((c) => c + "\u0333").join("");
+const strikethrough = (t) => Array.from(t).map((c) => c + "\u0336").join("");
+const underline = (t) => Array.from(t).map((c) => c + "\u0332").join("");
+const dotAbove = (t) => Array.from(t).map((c) => c + "\u0307").join("");
+const reverse = (t) => Array.from(t).reverse().join("");
+const mirror = (t) => applyMap(reverse(t.toLowerCase()), inverted);
+const altCase = (t) =>
+  Array.from(t).map((c, i) => (i % 2 ? c.toUpperCase() : c.toLowerCase())).join("");
+const dotted = (t) => t.split("").join(".");
+const dashed = (t) => t.split("").join("-");
+const tildaSep = (t) => t.split("").join("~");
+const leet = (t) => {
+  const m = { a: "4", b: "8", e: "3", g: "6", i: "1", l: "1", o: "0", s: "5", t: "7", z: "2" };
+  return t.toLowerCase().split("").map((c) => m[c] ?? c).join("");
+};
+const rot13 = (t) =>
+  t.replace(/[a-zA-Z]/g, (c) => {
+    const base = c <= "Z" ? 65 : 97;
+    return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+  });
+const morse = (t) => {
+  const M = { a: ".-", b: "-...", c: "-.-.", d: "-..", e: ".", f: "..-.", g: "--.", h: "....", i: "..", j: ".---", k: "-.-", l: ".-..", m: "--", n: "-.", o: "---", p: ".--.", q: "--.-", r: ".-.", s: "...", t: "-", u: "..-", v: "...-", w: ".--", x: "-..-", y: "-.--", z: "--..", "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-", "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----.", " ": "/" };
+  return t.toLowerCase().split("").map((c) => M[c] ?? c).join(" ");
+};
+const binary = (t) =>
+  Array.from(t).map((c) => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ");
+const hex = (t) =>
+  Array.from(t).map((c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join(" ");
+const glitch = (t) => {
+  const marks = ["\u0300", "\u0301", "\u0302", "\u0303", "\u0304", "\u0306", "\u0307", "\u030A", "\u030B", "\u030C", "\u0327", "\u0328", "\u0334", "\u0335", "\u0336"];
+  return Array.from(t).map((ch) => {
+    if (ch === " ") return ch;
+    let out = ch;
+    const count = 2 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < count; i++) out += marks[Math.floor(Math.random() * marks.length)];
+    return out;
+  }).join("");
+};
+const zalgoHeavy = (t) => {
+  const marks = ["\u0300", "\u0301", "\u0302", "\u0303", "\u0304", "\u0305", "\u0306", "\u0307", "\u0308", "\u0309", "\u030A", "\u030B", "\u030C", "\u030D", "\u030E", "\u030F", "\u0310", "\u0311", "\u0312", "\u0313", "\u0314", "\u033D", "\u033E", "\u033F", "\u034A", "\u034B", "\u034C"];
+  return Array.from(t).map((c) => {
+    if (c === " ") return c;
+    let out = c;
+    const n = 5 + Math.floor(Math.random() * 7);
+    for (let i = 0; i < n; i++) out += marks[Math.floor(Math.random() * marks.length)];
+    return out;
+  }).join("");
+};
+const negCircled = (t) => {
+  const upper = "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩";
+  const arr = Array.from(upper);
+  const map = {};
+  for (let i = 0; i < 26; i++) {
+    map[ALPHA_UPPER[i]] = arr[i];
+    map[ALPHA_LOWER[i]] = arr[i];
+  }
+  return applyMap(t, map);
+};
+
+
+const FONT_STYLES = [
+  { id: "bold-serif", name: "Bold Serif", category: "Bold", transform: (t) => applyMap(t, boldSerif) },
+  { id: "sans-bold", name: "Sans Bold", category: "Bold", transform: (t) => applyMap(t, sansBold) },
+  { id: "currency", name: "Currency Bold", category: "Bold", transform: (t) => applyMap(t, currency) },
+  { id: "fraktur-bold", name: "Fraktur Bold", category: "Bold", transform: (t) => applyMap(t, frakturBold) },
+  { id: "italic-serif", name: "Italic Serif", category: "Italic", transform: (t) => applyMap(t, italicSerif) },
+  { id: "sans-italic", name: "Sans Italic", category: "Italic", transform: (t) => applyMap(t, sansItalic) },
+  { id: "bold-italic", name: "Bold Italic", category: "Italic", transform: (t) => applyMap(t, boldItalic) },
+  { id: "script", name: "Script Bold", category: "Cursive", transform: (t) => applyMap(t, script) },
+  { id: "cursive", name: "Cursive", category: "Cursive", transform: (t) => applyMap(t, cursive) },
+  { id: "cursive-hearts", name: "Cursive ♥ Hearts", category: "Cursive", transform: (t) => "♡ " + applyMap(t, cursive) + " ♡" },
+  { id: "cursive-stars", name: "Cursive ★ Stars", category: "Cursive", transform: (t) => "✦ " + applyMap(t, script) + " ✦" },
+  { id: "cursive-flowers", name: "Cursive ❀ Flowers", category: "Cursive", transform: (t) => "❀ " + applyMap(t, cursive) + " ❀" },
+  { id: "fraktur", name: "Fraktur (Old English)", category: "Decorative", transform: (t) => applyMap(t, fraktur) },
+  { id: "double-struck", name: "Double Struck", category: "Decorative", transform: (t) => applyMap(t, doubleStruck) },
+  { id: "monospace", name: "Monospace", category: "Decorative", transform: (t) => applyMap(t, monospace) },
+  { id: "small-caps", name: "Small Caps", category: "Decorative", transform: (t) => applyMap(t.toLowerCase(), smallCaps) },
+  { id: "tiny-caps", name: "Tiny Caps", category: "Decorative", transform: (t) => applyMap(t, tinyCaps) },
+  { id: "fullwidth", name: "Fullwidth", category: "Decorative", transform: (t) => applyMap(t, fullwidth) },
+  { id: "greek-faux", name: "Greek Look-alike", category: "Decorative", transform: (t) => applyMap(t, greek) },
+  { id: "cyrillic-faux", name: "Cyrillic Look-alike", category: "Decorative", transform: (t) => applyMap(t, cyrillic) },
+  { id: "runic", name: "Runic", category: "Decorative", transform: (t) => applyMap(t, runic) },
+  { id: "asian", name: "Asian Style", category: "Decorative", transform: (t) => applyMap(t, asianStyle) },
+  { id: "wide", name: "Wide / Vaporwave", category: "Aesthetic", transform: wide },
+  { id: "spaced", name: "S p a c e d", category: "Aesthetic", transform: spaced },
+  { id: "aesthetic", name: "✧ Aesthetic ✧", category: "Aesthetic", transform: (t) => "✧･ﾟ: " + wide(t) + " :･ﾟ✧" },
+  { id: "sparkle", name: "Sparkle", category: "Aesthetic", transform: (t) => "˚｡⋆ " + t + " ⋆｡˚" },
+  { id: "hearts", name: "Hearts", category: "Aesthetic", transform: (t) => "♡ " + t.split(" ").join(" ♡ ") + " ♡" },
+  { id: "stars", name: "Stars", category: "Aesthetic", transform: (t) => "★彡 " + t + " 彡★" },
+  { id: "vapor-wide-spaced", name: "Vapor Spaced", category: "Aesthetic", transform: (t) => wide(spaced(t)) },
+  { id: "kawaii", name: "Kawaii (✿◠‿◠)", category: "Aesthetic", transform: wrap("(✿◠‿◠) ", " (◕‿◕✿)") },
+  { id: "uwu", name: "UwU", category: "Aesthetic", transform: wrap("(´｡• ᵕ •｡`) ", " ♡") },
+  { id: "owo", name: "OwO", category: "Aesthetic", transform: wrap("OwO ", " OwO") },
+  { id: "shrug", name: "Shrug", category: "Aesthetic", transform: wrap("¯\\_(ツ)_/¯ ", "") },
+  { id: "lenny", name: "Lenny", category: "Aesthetic", transform: wrap("( ͡° ͜ʖ ͡°) ", "") },
+  { id: "music", name: "♪ Music ♪", category: "Aesthetic", transform: surround("♪") },
+  { id: "fire", name: "Fire", category: "Aesthetic", transform: surround("🔥") },
+  { id: "lightning", name: "Lightning", category: "Aesthetic", transform: surround("⚡") },
+  { id: "crown", name: "Royal Crown", category: "Aesthetic", transform: surround("♛") },
+  { id: "diamond", name: "Diamond", category: "Aesthetic", transform: surround("◆") },
+  { id: "snowflake", name: "Snowflake", category: "Aesthetic", transform: surround("❄") },
+  { id: "sun", name: "Sun", category: "Aesthetic", transform: surround("☀") },
+  { id: "moon", name: "Moon", category: "Aesthetic", transform: surround("☾") },
+  { id: "petals", name: "Petals", category: "Aesthetic", transform: surround("❀") },
+  { id: "cherry", name: "Cherry Blossom", category: "Aesthetic", transform: surround("✿") },
+  { id: "magic", name: "Magic Wand", category: "Aesthetic", transform: wrap("✨ ", " ✨") },
+  { id: "rainbow-heart", name: "Rainbow Heart", category: "Aesthetic", transform: wrap("🌈 ", " 💖") },
+  { id: "between-stars", name: "Words ★ Between", category: "Aesthetic", transform: between("★") },
+  { id: "between-hearts", name: "Words ♥ Between", category: "Aesthetic", transform: between("♥") },
+  { id: "between-arrows", name: "Words → Between", category: "Aesthetic", transform: between("→") },
+  { id: "between-dots", name: "Words • Between", category: "Aesthetic", transform: between("•") },
+  { id: "wavy-tilde", name: "~ Wavy ~", category: "Aesthetic", transform: (t) => repeat(t, "~") },
+  { id: "wavy-equals", name: "═ Border ═", category: "Aesthetic", transform: (t) => repeat(t, "═") },
+  { id: "border-stars", name: "✦ Star Border ✦", category: "Aesthetic", transform: (t) => repeat(t, "✦", 4) },
+  { id: "border-flower", name: "❁ Flower Border ❁", category: "Aesthetic", transform: (t) => repeat(t, "❁", 3) },
+  { id: "bubble", name: "Bubble", category: "Symbols", transform: (t) => applyMap(t, bubble) },
+  { id: "squared", name: "Squared", category: "Symbols", transform: (t) => applyMap(t.toUpperCase(), squared) },
+  { id: "neg-squared", name: "Negative Squared", category: "Symbols", transform: (t) => applyMap(t.toUpperCase(), negSquared) },
+  { id: "superscript", name: "Superscript", category: "Symbols", transform: (t) => applyMap(t.toLowerCase(), superscript) },
+  { id: "subscript", name: "Subscript", category: "Symbols", transform: (t) => applyMap(t.toLowerCase(), subscript) },
+  { id: "parenthesized", name: "Parenthesized", category: "Symbols", transform: (t) => applyMap(t.toLowerCase(), parenthesized) },
+  { id: "neg-circled", name: "Negative Circled", category: "Symbols", transform: negCircled },
+  { id: "brackets-square", name: "[Square Brackets]", category: "Symbols", transform: (t) => `[${Array.from(t).join("][")}]` },
+  { id: "brackets-curly", name: "{Curly Brackets}", category: "Symbols", transform: (t) => `{${Array.from(t).join("}{")}}` },
+  { id: "brackets-angle", name: "<Angle Brackets>", category: "Symbols", transform: (t) => `<${Array.from(t).join("><")}>` },
+  { id: "asian-brackets", name: "「Asian Brackets」", category: "Symbols", transform: wrap("「", "」") },
+  { id: "asian-brackets-2", name: "『Asian Brackets 2』", category: "Symbols", transform: wrap("『", "』") },
+  { id: "asian-brackets-3", name: "【Asian Brackets 3】", category: "Symbols", transform: wrap("【", "】") },
+  { id: "asian-brackets-4", name: "〖Asian Brackets 4〗", category: "Symbols", transform: wrap("〖", "〗") },
+  { id: "asian-brackets-5", name: "《Asian Brackets 5》", category: "Symbols", transform: wrap("《", "》") },
+  { id: "guillemets", name: "«Guillemets»", category: "Symbols", transform: wrap("«", "»") },
+  { id: "double-quotes", name: "❝Quotes❞", category: "Symbols", transform: wrap("❝ ", " ❞") },
+  { id: "arrows-both", name: "← Arrows →", category: "Symbols", transform: wrap("← ", " →") },
+  { id: "thick-arrows", name: "⇒ Thick Arrows ⇐", category: "Symbols", transform: wrap("⇒ ", " ⇐") },
+  { id: "double-arrows", name: "⇄ Double Arrows ⇄", category: "Symbols", transform: surround("⇄") },
+  { id: "dots-leader", name: "…Dots Leader…", category: "Symbols", transform: wrap("…", "…") },
+  { id: "inverted", name: "Upside Down", category: "Glitch", transform: (t) => applyMap(t.toLowerCase(), inverted).split("").reverse().join("") },
+  { id: "mirror", name: "Mirror", category: "Glitch", transform: mirror },
+  { id: "reverse", name: "Reverse", category: "Glitch", transform: reverse },
+  { id: "glitch", name: "Glitch / Zalgo Light", category: "Glitch", transform: glitch },
+  { id: "glitch-heavy", name: "Zalgo Heavy", category: "Glitch", transform: zalgoHeavy },
+  { id: "strikethrough", name: "Strikethrough", category: "Glitch", transform: strikethrough },
+  { id: "underline", name: "Underline", category: "Glitch", transform: underline },
+  { id: "double-underline", name: "Double Underline", category: "Glitch", transform: doubleUnderline },
+  { id: "dot-above", name: "Dotted Above", category: "Glitch", transform: dotAbove },
+  { id: "ring-above", name: "Ring Above", category: "Glitch", transform: ringAbove },
+  { id: "tilde-above", name: "Tilde Above", category: "Glitch", transform: tildeAbove },
+  { id: "x-above", name: "X Above", category: "Glitch", transform: xAbove },
+  { id: "arrow-above", name: "Arrow Above", category: "Glitch", transform: arrowAbove },
+  { id: "slash-through", name: "Slash Through", category: "Glitch", transform: slashThrough },
+  { id: "alt-case", name: "AlTeRnAtInG cAsE", category: "Decorative", transform: altCase },
+  { id: "leet", name: "L33t Speak", category: "Decorative", transform: leet },
+  { id: "rot13", name: "ROT13", category: "Decorative", transform: rot13 },
+  { id: "morse", name: "Morse Code", category: "Decorative", transform: morse },
+  { id: "binary", name: "Binary", category: "Decorative", transform: binary },
+  { id: "hex", name: "Hex", category: "Decorative", transform: hex },
+  { id: "dotted-sep", name: "D.o.t.t.e.d", category: "Aesthetic", transform: dotted },
+  { id: "dashed-sep", name: "D-a-s-h-e-d", category: "Aesthetic", transform: dashed },
+  { id: "tilde-sep", name: "T~i~l~d~a", category: "Aesthetic", transform: tildaSep },
+  { id: "gaming-skull", name: "☠ Skull Squad ☠", category: "Gaming", transform: wrap("☠ ", " ☠") },
+  { id: "gaming-sword", name: "⚔ Warrior ⚔", category: "Gaming", transform: wrap("⚔ ", " ⚔") },
+  { id: "gaming-shield", name: "🛡 Guardian 🛡", category: "Gaming", transform: wrap("🛡 ", " 🛡") },
+  { id: "gaming-target", name: "◎ Sniper ◎", category: "Gaming", transform: wrap("◎━━ ", " ━━◎") },
+  { id: "gaming-bracket", name: "▄︻デ Sniper Beam ══━一", category: "Gaming", transform: (t) => `▄︻デ${t}══━一` },
+  { id: "gaming-tag", name: "「Clan Tag」", category: "Gaming", transform: (t) => `「${applyMap(t, sansBold)}」` },
+  { id: "gaming-pro", name: "ᴾᴿᴼ Player", category: "Gaming", transform: (t) => `ᴾᴿᴼ ${applyMap(t, sansBold)}` },
+  { id: "gaming-clan", name: "▄︻[CLAN]︻▄", category: "Gaming", transform: (t) => `▄︻[${t.toUpperCase()}]︻▄` },
+  { id: "gaming-fire", name: "🔥 Tryhard 🔥", category: "Gaming", transform: (t) => `🔥 ${applyMap(t, sansBold)} 🔥` },
+  { id: "gaming-ghost", name: "👻 Ghost Mode 👻", category: "Gaming", transform: wrap("👻 ", " 👻") },
+  { id: "gaming-crown", name: "♛ King ♛", category: "Gaming", transform: (t) => `♛ ${applyMap(t, frakturBold)} ♛` },
+  { id: "gaming-bracket-2", name: "༺ Royal ༻", category: "Gaming", transform: wrap("༺ ", " ༻") },
+  { id: "gaming-arrows", name: "➤➤ Action ➤➤", category: "Gaming", transform: wrap("➤➤ ", " ➤➤") },
+  { id: "retro-vapor", name: "ＶＡＰＯＲＷＡＶＥ", category: "Retro", transform: (t) => applyMap(t.toUpperCase(), fullwidth) },
+  { id: "retro-80s", name: "▓▒░ 80s ░▒▓", category: "Retro", transform: wrap("▓▒░ ", " ░▒▓") },
+  { id: "retro-arcade", name: "▰▱▰ Arcade ▰▱▰", category: "Retro", transform: wrap("▰▱▰ ", " ▰▱▰") },
+  { id: "retro-pixel", name: "▮▯▮ Pixel ▮▯▮", category: "Retro", transform: wrap("▮▯▮ ", " ▮▯▮") },
+  { id: "retro-tape", name: "▶ Mixtape ◀", category: "Retro", transform: wrap("▶ ", " ◀") },
+  { id: "retro-disco", name: "✧ Disco ✧", category: "Retro", transform: (t) => `✧ ${wide(t)} ✧` },
+  { id: "retro-glow", name: "✦ Neon ✦", category: "Retro", transform: (t) => `✦${wide(spaced(t))}✦` },
+  { id: "retro-tv", name: "▒▓█ TV Static █▓▒", category: "Retro", transform: wrap("▒▓█ ", " █▓▒") },
+  { id: "retro-vinyl", name: "◉ Vinyl ◉", category: "Retro", transform: wrap("◉ ", " ◉") },
+  { id: "retro-synth", name: "▷ Synthwave ◁", category: "Retro", transform: (t) => `▷ ${wide(t)} ◁` },
+  { id: "retro-game", name: "「8-BIT」", category: "Retro", transform: (t) => `「${applyMap(t, monospace)}」` },
+  { id: "nature-leaf", name: "🍃 Leaf 🍃", category: "Nature", transform: surround("🍃") },
+  { id: "nature-tree", name: "🌲 Forest 🌲", category: "Nature", transform: surround("🌲") },
+  { id: "nature-flower", name: "🌸 Bloom 🌸", category: "Nature", transform: surround("🌸") },
+  { id: "nature-sun", name: "☀ Sunshine ☀", category: "Nature", transform: surround("☀") },
+  { id: "nature-rain", name: "☂ Rainy ☂", category: "Nature", transform: surround("☂") },
+  { id: "nature-snow", name: "❄ Winter ❄", category: "Nature", transform: surround("❄") },
+  { id: "nature-wave", name: "🌊 Ocean 🌊", category: "Nature", transform: surround("🌊") },
+  { id: "nature-mountain", name: "⛰ Mountain ⛰", category: "Nature", transform: surround("⛰") },
+  { id: "nature-mushroom", name: "🍄 Mushroom 🍄", category: "Nature", transform: surround("🍄") },
+  { id: "nature-butterfly", name: "🦋 Butterfly 🦋", category: "Nature", transform: surround("🦋") },
+  { id: "nature-rose", name: "🌹 Rose 🌹", category: "Nature", transform: surround("🌹") },
+  { id: "nature-cactus", name: "🌵 Cactus 🌵", category: "Nature", transform: surround("🌵") },
+  { id: "nature-rainbow", name: "🌈 Rainbow 🌈", category: "Nature", transform: surround("🌈") },
+  { id: "love-heart", name: "♥ Love ♥", category: "Love", transform: surround("♥") },
+  { id: "love-pink", name: "💕 Sweetheart 💕", category: "Love", transform: surround("💕") },
+  { id: "love-cupid", name: "💘 Cupid 💘", category: "Love", transform: surround("💘") },
+  { id: "love-kiss", name: "💋 Kiss 💋", category: "Love", transform: surround("💋") },
+  { id: "love-rose", name: "🌹 Romance 🌹", category: "Love", transform: (t) => `🌹 ${applyMap(t, cursive)} 🌹` },
+  { id: "love-cursive", name: "♡ Soft Love ♡", category: "Love", transform: (t) => `♡ ${applyMap(t, cursive)} ♡` },
+  { id: "love-script", name: "❣ Script Love ❣", category: "Love", transform: (t) => `❣ ${applyMap(t, script)} ❣` },
+  { id: "love-sparkle", name: "✨💖 Sparkle Love 💖✨", category: "Love", transform: wrap("✨💖 ", " 💖✨") },
+  { id: "love-arrow", name: "→ ♥ ←", category: "Love", transform: wrap("→ ♥ ", " ♥ ←") },
+  { id: "love-between", name: "Words ♥ Between", category: "Love", transform: between("♥") },
+];
+
+const CATEGORIES = ["Bold", "Italic", "Cursive", "Decorative", "Aesthetic", "Symbols", "Glitch", "Gaming", "Retro", "Nature", "Love"];
+
+// ===== App state =====
+const LS_FAV = 'fontcraft-favs';
+const LS_HIST = 'fontcraft-history';
+const LS_THEME = 'fontcraft-theme';
+const state = {
+  text: 'Hello FontCraft',
+  filter: '',
+  category: 'All',
+  favorites: JSON.parse(localStorage.getItem(LS_FAV) || '[]'),
+  history: JSON.parse(localStorage.getItem(LS_HIST) || '[]'),
+};
+
+document.getElementById('style-count').textContent = FONT_STYLES.length;
+
+// ===== Theme =====
+const themeIcon = document.getElementById('theme-icon');
+function applyTheme(t) {
+  document.documentElement.classList.toggle('light', t === 'light');
+  document.documentElement.classList.toggle('dark', t !== 'light');
+  themeIcon.innerHTML = t === 'light'
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+}
+applyTheme(localStorage.getItem(LS_THEME) || 'dark');
+document.getElementById('theme-toggle').onclick = () => {
+  const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+  localStorage.setItem(LS_THEME, next);
+  applyTheme(next);
+};
+
+// ===== Toast =====
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1700);
+}
+
+// ===== Robust copy =====
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (_) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (_) { return false; }
+}
+
+async function copy(text, name, style) {
+  const ok = await copyText(text);
+  if (ok) { toast('Copied ' + name); pushHistory(style, text); }
+  else { toast("Couldn't copy"); }
+}
+
+function pushHistory(style, output) {
+  state.history = [{ id: Date.now() + Math.random(), styleName: style.name, output }, ...state.history.filter(h => h.output !== output)].slice(0, 20);
+  localStorage.setItem(LS_HIST, JSON.stringify(state.history));
+  renderHistory();
+}
+
+function toggleFav(id) {
+  state.favorites = state.favorites.includes(id) ? state.favorites.filter(f => f !== id) : [...state.favorites, id];
+  localStorage.setItem(LS_FAV, JSON.stringify(state.favorites));
+  renderPreviews();
+  renderFavorites();
+}
+
+// ===== Tabs =====
+const tabsEl = document.getElementById('tabs');
+const allCats = ['All', ...CATEGORIES];
+function renderTabs() {
+  tabsEl.innerHTML = allCats.map(c =>
+    `<button class="tab ${c === state.category ? 'active' : ''}" data-cat="${c}">${c}</button>`
+  ).join('');
+  tabsEl.querySelectorAll('.tab').forEach(b => {
+    b.onclick = () => { state.category = b.dataset.cat; renderTabs(); renderPreviews(); };
+  });
+}
+
+// ===== Render previews =====
+const previewsEl = document.getElementById('previews');
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+function renderPreviews() {
+  const filter = state.filter.toLowerCase();
+  const filtered = FONT_STYLES.filter(s =>
+    (state.category === 'All' || s.category === state.category) &&
+    (!filter || s.name.toLowerCase().includes(filter))
+  );
+  if (!filtered.length) { previewsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">No styles match.</div>'; return; }
+
+  // Build DOM nodes (no nested buttons; copy/fav are real buttons, preview-out is a button sibling)
+  previewsEl.innerHTML = '';
+  for (const s of filtered) {
+    const sample = state.text || 'Sample';
+    let out;
+    try { out = s.transform(sample); } catch (_) { out = sample; }
+    const isFav = state.favorites.includes(s.id);
+
+    const card = document.createElement('div');
+    card.className = 'preview';
+    card.innerHTML = `
+      <div class="preview-head">
+        <div style="display:flex;align-items:center;gap:.4rem;min-width:0;overflow:hidden">
+          <span class="preview-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(s.name)}</span>
+          <span class="preview-cat">${escapeHtml(s.category)}</span>
+        </div>
+        <div style="display:flex;gap:.1rem;flex-shrink:0">
+          <button class="icon-btn ${isFav ? 'fav-on' : ''}" data-fav aria-label="Favorite">
+            <svg class="icn" viewBox="0 0 24 24" ${isFav ? 'fill="currentColor"' : ''}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="icon-btn" data-copy aria-label="Copy">
+            <svg class="icn" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="preview-out" data-copy>${escapeHtml(out)}</button>
+    `;
+    card.querySelector('[data-fav]').onclick = (e) => { e.stopPropagation(); toggleFav(s.id); };
+    card.querySelectorAll('[data-copy]').forEach(el => {
+      el.onclick = (e) => { e.stopPropagation(); copy(out, s.name, s); };
+    });
+    previewsEl.appendChild(card);
+  }
+}
+
+// ===== Sidebar =====
+const favEl = document.getElementById('favorites');
+const histEl = document.getElementById('history');
+const favCountEl = document.getElementById('fav-count');
+
+function renderFavorites() {
+  favCountEl.textContent = state.favorites.length;
+  const favStyles = FONT_STYLES.filter(s => state.favorites.includes(s.id));
+  if (!favStyles.length) {
+    favEl.innerHTML = '<div class="empty">Tap the ♡ on any style to save it.</div>';
+    return;
+  }
+  favEl.innerHTML = '';
+  for (const s of favStyles) {
+    const sample = state.text || 'Sample';
+    let out; try { out = s.transform(sample); } catch (_) { out = sample; }
+    const btn = document.createElement('button');
+    btn.className = 'side-item';
+    btn.innerHTML = `<span class="nm">${escapeHtml(s.name)}</span><span class="ot">${escapeHtml(out)}</span>`;
+    btn.onclick = () => copy(out, s.name, s);
+    favEl.appendChild(btn);
+  }
+}
+
+function renderHistory() {
+  if (!state.history.length) { histEl.innerHTML = '<div class="empty">Mostly Used styles appear here.</div>'; return; }
+  histEl.innerHTML = '';
+  for (const h of state.history) {
+    const btn = document.createElement('button');
+    btn.className = 'side-item';
+    btn.innerHTML = `<span class="nm">${escapeHtml(h.styleName)}</span><span class="ot">${escapeHtml(h.output)}</span>`;
+    btn.onclick = async () => { const ok = await copyText(h.output); toast(ok ? 'Copied again' : "Couldn't copy"); };
+    histEl.appendChild(btn);
+  }
+}
+
+// ===== Wire up =====
+document.getElementById('text-input').addEventListener('input', e => {
+  state.text = e.target.value;
+  renderPreviews();
+  renderFavorites();
+});
+document.getElementById('filter').addEventListener('input', e => { state.filter = e.target.value; renderPreviews(); });
+document.getElementById('clear-btn').onclick = () => {
+  state.text = '';
+  document.getElementById('text-input').value = '';
+  renderPreviews(); renderFavorites();
+};
+document.getElementById('clear-history').onclick = () => {
+  state.history = [];
+  localStorage.setItem(LS_HIST, '[]');
+  renderHistory();
+};
+
+renderTabs();
+renderPreviews();
+renderFavorites();
+renderHistory();
+</script>
+</body>
+</html>
