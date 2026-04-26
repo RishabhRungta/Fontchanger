@@ -101,8 +101,7 @@ h1.hero-title {
 .hero p { color: var(--muted-fg); max-width: 36rem; margin: 0 auto; font-size: 1.05rem; padding: 0 1rem; }
 .hero-features { margin-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; font-size: .85rem; color: var(--muted-fg); }
 .dot { color: var(--primary); }
-.editor-grid { display: grid; gap: 1.25rem; padding: 1.5rem 0 4rem; }
-@media (min-width: 1024px) { .editor-grid { grid-template-columns: 1fr 320px; } aside.sidebar { position: sticky; top: 80px; align-self: start; } }
+.editor-grid { display: block; padding: 1.5rem 0 4rem; }
 .card {
   background: var(--gradient-card);
   border: 1px solid var(--border);
@@ -110,6 +109,34 @@ h1.hero-title {
   padding: 1.1rem;
   box-shadow: var(--shadow-card);
 }
+.input-card {
+  position: sticky; top: 64px; z-index: 40;
+  margin-bottom: 1rem;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+}
+.last-used {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-top: .6rem; padding: .4rem .85rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--fg); font: inherit; font-size: .8rem; max-width: 100%;
+  overflow: hidden; cursor: pointer; transition: all .2s ease;
+  text-align: left;
+}
+.last-used:hover { background: color-mix(in srgb, var(--primary) 22%, transparent); border-color: var(--primary); transform: translateY(-1px); }
+.last-used .lu-label { color: var(--muted-fg); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; flex-shrink: 0; }
+.last-used .lu-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14rem; }
+.last-used .lu-hint { color: var(--muted-fg); font-size: .68rem; margin-left: auto; flex-shrink: 0; }
+.last-used.empty-lu { display: none; }
+.lu-delete {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 999px; border: none;
+  background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--muted-fg);
+  cursor: pointer; flex-shrink: 0; padding: 0; transition: all .15s ease;
+  font-size: 1rem; line-height: 1;
+}
+.lu-delete:hover { background: #ef4444; color: #fff; transform: scale(1.1); }
 .label { font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-fg); }
 textarea, input[type=text] {
   width: 100%; margin-top: .5rem;
@@ -224,45 +251,35 @@ footer .container { display: flex; flex-wrap: wrap; gap: 1rem; align-items: cent
 
 <main class="container" id="editor">
   <div class="editor-grid">
-    <div>
-      <div class="card">
-        <label class="label" for="text-input">Type your text</label>
-        <textarea id="text-input" placeholder="Type or paste anything...">Hello FontCraft</textarea>
-        <div class="row">
-          <div class="search-wrap">
-            <svg class="icn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="filter" type="text" placeholder="Search styles..." />
-          </div>
-          <button class="btn" id="clear-btn">Clear</button>
+<main class="container" id="editor">
+  <div class="editor-grid">
+    <div class="card input-card">
+      <label class="label" for="text-input">Type your text</label>
+      <textarea id="text-input" placeholder="Type or paste anything...">Hello FontCraft</textarea>
+      <div class="row">
+        <div class="search-wrap">
+          <svg class="icn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="filter" type="text" placeholder="Search styles..." />
         </div>
+        <button class="btn" id="clear-btn">Clear</button>
       </div>
-
-      <div class="tabs" id="tabs"></div>
-      <div class="previews" id="previews"></div>
+      <div class="last-used empty-lu" id="last-used">
+        <span class="lu-label">Last used:</span>
+        <span class="lu-name" id="lu-name"></span>
+        <span class="lu-hint" id="lu-copy" role="button" tabindex="0" aria-label="Copy text in last used style" style="cursor:pointer">click to copy</span>
+        <button type="button" class="lu-delete" id="lu-delete" aria-label="Remove last used style" title="Remove">×</button>
+      </div>
     </div>
- <aside class="sidebar">
-      <div class="card" style="margin-bottom:1rem">
-        <div class="head-row">
-          <h3>♡ People's Favorites <span style="color:var(--muted-fg);font-weight:400;font-size:.75rem;margin-left:.25rem" id="fav-count">0</span></h3>
-        </div>
-        <div id="favorites" class="side-card"></div>
-      </div>
-      <div class="card">
-        <div class="head-row">
-          <h3>Mostly Used</h3>
-          <button class="btn" id="clear-history" style="padding:.25rem .55rem;font-size:.7rem">Clear</button>
-        </div>
-        <div id="history" class="side-card"></div>
-      </div>
-    </aside>
-   
+
+    <div class="tabs" id="tabs"></div>
+    <div class="previews" id="previews"></div>
   </div>
 </main>
 
 <footer>
   <div class="container">
     <div class="logo"><span class="logo-mark" style="width:24px;height:24px;font-size:.8rem;border-radius:7px">F</span> Font<span class="gradient-text">Craft</span></div>
-    <span>© 2026 FontCraft. Made for creators. </span>
+    <span>© 2026 FontCraft. Made for creators. By RRUNGTA</span>
   </div>
 </footer>
 
@@ -619,15 +636,13 @@ const FONT_STYLES = [
 const CATEGORIES = ["Bold", "Italic", "Cursive", "Decorative", "Aesthetic", "Symbols", "Glitch", "Gaming", "Retro", "Nature", "Love"];
 
 // ===== App state =====
-const LS_FAV = 'fontcraft-favs';
-const LS_HIST = 'fontcraft-history';
 const LS_THEME = 'fontcraft-theme';
+const LS_LAST = 'fontcraft-last-style';
 const state = {
   text: 'Hello FontCraft',
   filter: '',
   category: 'All',
-  favorites: JSON.parse(localStorage.getItem(LS_FAV) || '[]'),
-  history: JSON.parse(localStorage.getItem(LS_HIST) || '[]'),
+  lastStyleId: localStorage.getItem(LS_LAST) || '',
 };
 
 document.getElementById('style-count').textContent = FONT_STYLES.length;
@@ -682,22 +697,46 @@ async function copyText(text) {
 
 async function copy(text, name, style) {
   const ok = await copyText(text);
-  if (ok) { toast('Copied ' + name); pushHistory(style, text); }
-  else { toast("Couldn't copy"); }
+  if (ok) {
+    toast('Copied ' + name);
+    setLastUsed(style);
+  } else {
+    toast("Couldn't copy");
+  }
 }
 
-function pushHistory(style, output) {
-  state.history = [{ id: Date.now() + Math.random(), styleName: style.name, output }, ...state.history.filter(h => h.output !== output)].slice(0, 20);
-  localStorage.setItem(LS_HIST, JSON.stringify(state.history));
-  renderHistory();
+// ===== Last used font indicator =====
+const lastUsedEl = document.getElementById('last-used');
+const luNameEl = document.getElementById('lu-name');
+function renderLastUsed() {
+  const s = FONT_STYLES.find(x => x.id === state.lastStyleId);
+  if (!s) { lastUsedEl.classList.add('empty-lu'); return; }
+  lastUsedEl.classList.remove('empty-lu');
+  luNameEl.textContent = s.name;
 }
-
-function toggleFav(id) {
-  state.favorites = state.favorites.includes(id) ? state.favorites.filter(f => f !== id) : [...state.favorites, id];
-  localStorage.setItem(LS_FAV, JSON.stringify(state.favorites));
-  renderPreviews();
-  renderFavorites();
+function setLastUsed(style) {
+  state.lastStyleId = style.id;
+  localStorage.setItem(LS_LAST, style.id);
+  renderLastUsed();
 }
+function copyLastUsed() {
+  const s = FONT_STYLES.find(x => x.id === state.lastStyleId);
+  if (!s) return;
+  const sample = state.text || 'Sample';
+  const out = safeTransform(s, sample);
+  copy(out, s.name, s);
+}
+document.getElementById('lu-copy').addEventListener('click', copyLastUsed);
+document.getElementById('lu-copy').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyLastUsed(); }
+});
+document.getElementById('lu-delete').addEventListener('click', (e) => {
+  e.stopPropagation();
+  state.lastStyleId = '';
+  localStorage.removeItem(LS_LAST);
+  renderLastUsed();
+  toast('Last used cleared');
+});
 
 // ===== Tabs =====
 const tabsEl = document.getElementById('tabs');
@@ -707,115 +746,107 @@ function renderTabs() {
     `<button class="tab ${c === state.category ? 'active' : ''}" data-cat="${c}">${c}</button>`
   ).join('');
   tabsEl.querySelectorAll('.tab').forEach(b => {
-    b.onclick = () => { state.category = b.dataset.cat; renderTabs(); renderPreviews(); };
+    b.onclick = () => { state.category = b.dataset.cat; renderTabs(); rebuildPreviews(); };
   });
 }
 
-// ===== Render previews =====
+// ===== Render previews (optimized: cache nodes, update text only on typing) =====
 const previewsEl = document.getElementById('previews');
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
 
-function renderPreviews() {
+// Map of styleId -> { card, outEl, style }
+let renderedNodes = new Map();
+
+function getFiltered() {
   const filter = state.filter.toLowerCase();
-  const filtered = FONT_STYLES.filter(s =>
+  return FONT_STYLES.filter(s =>
     (state.category === 'All' || s.category === state.category) &&
     (!filter || s.name.toLowerCase().includes(filter))
   );
-  if (!filtered.length) { previewsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">No styles match.</div>'; return; }
-
-  // Build DOM nodes (no nested buttons; copy/fav are real buttons, preview-out is a button sibling)
-  previewsEl.innerHTML = '';
-  for (const s of filtered) {
-    const sample = state.text || 'Sample';
-    let out;
-    try { out = s.transform(sample); } catch (_) { out = sample; }
-    const isFav = state.favorites.includes(s.id);
-
-    const card = document.createElement('div');
-    card.className = 'preview';
-    card.innerHTML = `
-      <div class="preview-head">
-        <div style="display:flex;align-items:center;gap:.4rem;min-width:0;overflow:hidden">
-          <span class="preview-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(s.name)}</span>
-          <span class="preview-cat">${escapeHtml(s.category)}</span>
-        </div>
-        <div style="display:flex;gap:.1rem;flex-shrink:0">
-          <button class="icon-btn ${isFav ? 'fav-on' : ''}" data-fav aria-label="Favorite">
-            <svg class="icn" viewBox="0 0 24 24" ${isFav ? 'fill="currentColor"' : ''}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </button>
-          <button class="icon-btn" data-copy aria-label="Copy">
-            <svg class="icn" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
-        </div>
-      </div>
-      <button class="preview-out" data-copy>${escapeHtml(out)}</button>
-    `;
-    card.querySelector('[data-fav]').onclick = (e) => { e.stopPropagation(); toggleFav(s.id); };
-    card.querySelectorAll('[data-copy]').forEach(el => {
-      el.onclick = (e) => { e.stopPropagation(); copy(out, s.name, s); };
-    });
-    previewsEl.appendChild(card);
-  }
 }
 
-// ===== Sidebar =====
-const favEl = document.getElementById('favorites');
-const histEl = document.getElementById('history');
-const favCountEl = document.getElementById('fav-count');
+function buildCard(s) {
+  const card = document.createElement('div');
+  card.className = 'preview';
+  card.innerHTML = `
+    <div class="preview-head">
+      <div style="display:flex;align-items:center;gap:.4rem;min-width:0;overflow:hidden">
+        <span class="preview-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
+        <span class="preview-cat"></span>
+      </div>
+      <div style="display:flex;gap:.1rem;flex-shrink:0">
+        <button class="icon-btn" data-copy aria-label="Copy">
+          <svg class="icn" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="preview-out" data-copy></button>
+  `;
+  card.querySelector('.preview-name').textContent = s.name;
+  card.querySelector('.preview-cat').textContent = s.category;
+  const outEl = card.querySelector('.preview-out');
+  card.querySelectorAll('[data-copy]').forEach(el => {
+    el.onclick = (e) => { e.stopPropagation(); copy(outEl.textContent, s.name, s); };
+  });
+  return { card, outEl };
+}
 
-function renderFavorites() {
-  favCountEl.textContent = state.favorites.length;
-  const favStyles = FONT_STYLES.filter(s => state.favorites.includes(s.id));
-  if (!favStyles.length) {
-    favEl.innerHTML = '<div class="empty">Tap the ♡ on any style to save it.</div>';
+function safeTransform(s, sample) {
+  try { return s.transform(sample); } catch (_) { return sample; }
+}
+
+// Full rebuild — only when filter/category changes
+function rebuildPreviews() {
+  const filtered = getFiltered();
+  previewsEl.innerHTML = '';
+  renderedNodes = new Map();
+  if (!filtered.length) {
+    previewsEl.innerHTML = '<div class="empty" style="grid-column:1/-1">No styles match.</div>';
     return;
   }
-  favEl.innerHTML = '';
-  for (const s of favStyles) {
-    const sample = state.text || 'Sample';
-    let out; try { out = s.transform(sample); } catch (_) { out = sample; }
-    const btn = document.createElement('button');
-    btn.className = 'side-item';
-    btn.innerHTML = `<span class="nm">${escapeHtml(s.name)}</span><span class="ot">${escapeHtml(out)}</span>`;
-    btn.onclick = () => copy(out, s.name, s);
-    favEl.appendChild(btn);
+  const sample = state.text || 'Sample';
+  const frag = document.createDocumentFragment();
+  for (const s of filtered) {
+    const { card, outEl } = buildCard(s);
+    outEl.textContent = safeTransform(s, sample);
+    renderedNodes.set(s.id, { card, outEl, style: s });
+    frag.appendChild(card);
+  }
+  previewsEl.appendChild(frag);
+}
+
+// Fast update — only changes text content of existing cards
+function updatePreviewText() {
+  const sample = state.text || 'Sample';
+  for (const { outEl, style } of renderedNodes.values()) {
+    outEl.textContent = safeTransform(style, sample);
   }
 }
 
-function renderHistory() {
-  if (!state.history.length) { histEl.innerHTML = '<div class="empty">Mostly Used styles appear here.</div>'; return; }
-  histEl.innerHTML = '';
-  for (const h of state.history) {
-    const btn = document.createElement('button');
-    btn.className = 'side-item';
-    btn.innerHTML = `<span class="nm">${escapeHtml(h.styleName)}</span><span class="ot">${escapeHtml(h.output)}</span>`;
-    btn.onclick = async () => { const ok = await copyText(h.output); toast(ok ? 'Copied again' : "Couldn't copy"); };
-    histEl.appendChild(btn);
-  }
-}
-
-// ===== Wire up =====
+// ===== Wire up with debouncing =====
+let typingRaf = 0;
 document.getElementById('text-input').addEventListener('input', e => {
   state.text = e.target.value;
-  renderPreviews();
-  renderFavorites();
+  if (typingRaf) cancelAnimationFrame(typingRaf);
+  typingRaf = requestAnimationFrame(updatePreviewText);
 });
-document.getElementById('filter').addEventListener('input', e => { state.filter = e.target.value; renderPreviews(); });
+
+let filterTimer = 0;
+document.getElementById('filter').addEventListener('input', e => {
+  state.filter = e.target.value;
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(rebuildPreviews, 120);
+});
+
 document.getElementById('clear-btn').onclick = () => {
   state.text = '';
   document.getElementById('text-input').value = '';
-  renderPreviews(); renderFavorites();
-};
-document.getElementById('clear-history').onclick = () => {
-  state.history = [];
-  localStorage.setItem(LS_HIST, '[]');
-  renderHistory();
+  updatePreviewText();
 };
 
 renderTabs();
-renderPreviews();
-renderFavorites();
-renderHistory();
+rebuildPreviews();
+renderLastUsed();
 </script>
 </body>
 </html>
